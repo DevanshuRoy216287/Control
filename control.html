@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Memory Test – Control</title>
+        <style>
+
+            body {
+                background-color: #cecdff;
+                font-family: Arial, Helvetica, sans-serif;
+                color: rgb(118, 118, 118);
+            }
+
+            #box {
+                z-index: 2;
+                width: 30vw;
+                height: auto;
+                left: 35vw;
+                top: 0vh;
+                position: relative;
+                text-align: center;
+                background-color: #ffffff;
+                border-radius: 2.5vh;
+                box-shadow: 1px 1px 15px 0px rgba(0, 0, 0, 0.322);
+            }
+
+            .heading {
+                position: relative;
+                top: 30px;
+                font-size: 28px;
+                font-weight: bold;
+                color: rgb(93, 93, 93);
+            }
+
+            #main {
+                font-size: 18px;
+                margin-top: 55px;
+                position: relative;
+            }
+
+            #words { 
+                font-size: 22px; 
+                margin-top: 30px; 
+                line-height: 1.8; 
+                z-index: 4;
+                font-weight: bold;
+                user-select: none;
+                -webkit-user-select: none;
+                -moz-user-select: none;
+                -ms-user-select: none;
+
+            }
+
+            #locked { 
+                position: absolute;
+                color: rgb(206, 85, 85); 
+                display: none;
+                font-weight: bold; 
+                font-size: 20px; 
+                width: 25vw;
+                left: 2.5vw;
+                top: 120px;
+                text-align: center;
+            }
+
+        </style>
+    </head>
+
+<body oncontextmenu="return false;">
+
+    <div id="box">
+
+        <h2 class="heading">Memory Test – Control</h2>
+
+        <div id="locked">You have already opened this test. You cannot access it again.</div>
+
+        <div id="hi">
+        <div id="main">
+        <p><b>Timer:</b> <span id="timer">20</span> seconds</p></div>
+
+        <div id="words">
+        rocket<br>
+        silver<br>
+        garden<br>
+        river<br>
+        castle<br>
+        window<br>
+        forest<br>
+        mirror<br>
+        bubble<br>
+        dreams<br>
+        market<br>
+        orange<br>
+        thunder<br>
+        button<br><br>
+        </div>
+
+    </div>
+    </div>
+
+<script>
+const LIMIT = 20000; // 20 seconds
+const saved = localStorage.getItem("control_start_time");
+
+if (saved) {
+    let now = Date.now();
+
+    if (now - saved >= LIMIT) {
+        // Too late → lock test
+        document.getElementById("hi").style.display = "none";
+        document.getElementById("locked").style.display = "block";
+        document.getElementById("box").style.height = "30vh";
+    }
+    // else: allow re-entry because time not completed
+} else {
+    // First time opening → save time
+    localStorage.setItem("control_start_time", Date.now());
+}
+
+let timeLeft = 20;
+let timer = document.getElementById("timer");
+let words = document.getElementById("words");
+
+let interval = setInterval(() => {
+    timeLeft--;
+    timer.textContent = timeLeft;
+
+    if (timeLeft <= 0) {
+        clearInterval(interval);
+        words.innerHTML = "<b>Time's up!</b>";
+
+        // Mark test as permanently locked after finish
+        localStorage.setItem("control_start_time", 0);
+    }
+}, 1000);
+</script>
+
+
+</body>
+</html>
